@@ -3,7 +3,6 @@ import { Loader2 } from 'lucide-react';
 import { Header } from './components/Header';
 import { VendorInputForm } from './components/VendorInputForm';
 import { StarterKitDashboard } from './components/StarterKitDashboard';
-import { HistoryDrawer } from './components/HistoryDrawer';
 import { GmailLoginScreen } from './components/GmailLoginScreen';
 import {
   getAuthIdToken,
@@ -30,10 +29,6 @@ export default function App() {
   const [activeRecord, setActiveRecord] = useState<SavedStarterKitRecord | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [generationError, setGenerationError] = useState<string | null>(null);
-
-  const [historyOpen, setHistoryOpen] = useState(false);
-  const [historyKits, setHistoryKits] = useState<SavedStarterKitRecord[]>([]);
-  const [historyLoading, setHistoryLoading] = useState(false);
   const [health, setHealth] = useState<HealthResponse | null>(null);
 
   useEffect(() => {
@@ -79,32 +74,12 @@ export default function App() {
     }
   }, []);
 
-  const fetchHistory = useCallback(async () => {
-    setHistoryLoading(true);
-    try {
-      const headers = await buildAuthHeaders();
-      const response = await fetch('/api/kits', { headers });
-      if (!response.ok) {
-        throw new Error('Failed to load history');
-      }
-      const data = (await response.json()) as { kits?: SavedStarterKitRecord[] };
-      if (Array.isArray(data.kits)) {
-        setHistoryKits(data.kits);
-      }
-    } catch {
-      // Keep existing history if refresh fails temporarily
-    } finally {
-      setHistoryLoading(false);
-    }
-  }, [buildAuthHeaders]);
-
   const showWorkbench = Boolean(user || guestMode);
 
   useEffect(() => {
     if (!authReady || !showWorkbench) return;
-    fetchHistory();
     fetchHealth();
-  }, [authReady, showWorkbench, user?.uid, fetchHistory, fetchHealth]);
+  }, [authReady, showWorkbench, user?.uid, fetchHealth]);
 
   const handleQueryChange = (value: string) => {
     setQuery(value);
@@ -149,12 +124,7 @@ export default function App() {
         throw new Error(payload.error || 'Could not generate starter kit right now.');
       }
 
-      const newRecord = payload.record;
-      setActiveRecord(newRecord);
-      setHistoryKits((prev) => {
-        const filtered = prev.filter((item) => item.id !== newRecord.id);
-        return [newRecord, ...filtered].slice(0, 10);
-      });
+      setActiveRecord(payload.record);
       fetchHealth();
       window.requestAnimationFrame(() => {
         document
@@ -170,14 +140,6 @@ export default function App() {
     }
   };
 
-  const handleSelectSavedKit = (record: SavedStarterKitRecord) => {
-    setActiveRecord(record);
-    setQuery(record.query);
-    setLanguage(record.language);
-    setValidationError(null);
-    setGenerationError(null);
-  };
-
   const handleSignOut = async () => {
     try {
       await signOutGmail();
@@ -186,7 +148,6 @@ export default function App() {
     }
     setUser(null);
     setGuestMode(false);
-    setHistoryOpen(false);
     setActiveRecord(null);
   };
 
@@ -211,19 +172,11 @@ export default function App() {
     );
   }
 
-  const syncedCount =
-    health?.services.cloudant.reachable && typeof health.services.cloudant.docCount === 'number'
-      ? health.services.cloudant.docCount
-      : historyKits.length;
-
   return (
     <div className="min-h-screen flex flex-col bg-[#F2F4F8] text-[#0F172A]">
       <Header
-        historyCount={historyKits.length}
-        historyOpen={historyOpen}
         health={health}
         user={user}
-        onToggleHistory={() => setHistoryOpen((prev) => !prev)}
         onSignInClick={() => setGuestMode(false)}
         onSignOutClick={handleSignOut}
       />
@@ -263,23 +216,11 @@ export default function App() {
             <span aria-hidden="true">&middot;</span>
             <span>
               IBM Cloudant:{' '}
-              {health?.services.cloudant.reachable
-                ? `${syncedCount} ${syncedCount === 1 ? 'Doc' : 'Docs'} Synced`
-                : `${historyKits.length} Local`}
+              {health?.services.cloudant.reachable ? 'Connected' : 'Standby'}
             </span>
           </div>
         </div>
       </footer>
-
-      <HistoryDrawer
-        isOpen={historyOpen}
-        onClose={() => setHistoryOpen(false)}
-        kits={historyKits}
-        activeKitId={activeRecord?.id ?? null}
-        loading={historyLoading}
-        onSelectKit={handleSelectSavedKit}
-        onRefresh={fetchHistory}
-      />
     </div>
   );
 }

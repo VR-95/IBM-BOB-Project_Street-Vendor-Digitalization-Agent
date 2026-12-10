@@ -50,6 +50,17 @@ export async function signInWithGmail(): Promise<GmailUser> {
     return mapped;
   } catch (err: unknown) {
     const code = (err as { code?: string })?.code;
+    if (code === 'auth/unauthorized-domain') {
+      const host = typeof window !== 'undefined' ? window.location.hostname : 'this domain';
+      throw new Error(
+        `This domain (${host}) is not yet authorized for Google Sign-In. Add "${host}" in Firebase Console → Authentication → Settings → Authorized domains.`
+      );
+    }
+    if (code === 'auth/operation-not-allowed') {
+      throw new Error(
+        'Google Sign-In provider is not enabled yet in Firebase Console → Authentication → Sign-in method.'
+      );
+    }
     if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
       throw new Error('Sign-in window was closed before completing login. Please try again.');
     }
@@ -61,7 +72,11 @@ export async function signInWithGmail(): Promise<GmailUser> {
     if (code === 'auth/network-request-failed') {
       throw new Error('Network error while contacting Google Sign-In. Check your connection.');
     }
-    throw new Error('Unable to sign in with Google right now. Please try again.');
+    throw new Error(
+      code
+        ? `Unable to sign in with Google (${code}). Please try again.`
+        : 'Unable to sign in with Google right now. Please try again.'
+    );
   }
 }
 
