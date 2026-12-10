@@ -33,7 +33,7 @@ export function Header({
             <Layers className="w-4 h-4" aria-hidden="true" />
           </span>
           <span className="font-display font-bold text-sm sm:text-base lg:text-lg tracking-tight truncate">
-            Street Vendor Digitalization Agent
+            Vyapar Saathi AI
           </span>
         </a>
 

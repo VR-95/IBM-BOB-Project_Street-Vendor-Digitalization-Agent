@@ -39,7 +39,7 @@ export function GmailLoginScreen({ onSignedIn, onContinueGuest }: GmailLoginScre
               <Layers className="w-4 h-4" aria-hidden="true" />
             </span>
             <span className="font-display font-bold text-sm sm:text-base lg:text-lg tracking-tight truncate">
-              Street Vendor Digitalization Agent
+              Vyapar Saathi AI
             </span>
           </div>
 
@@ -154,7 +154,7 @@ export function GmailLoginScreen({ onSignedIn, onContinueGuest }: GmailLoginScre
       <footer className="border-t border-[#D8DEE6] bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#64748B]">
           <span>
-            Street Vendor Digitalization Agent &middot; PM SVANidhi, UPI &amp; ONDC Assistant
+            Vyapar Saathi AI &middot; PM SVANidhi, UPI &amp; ONDC Assistant
           </span>
           <span className="font-mono text-[11px] text-[#475569]">
             IBM watsonx.ai Granite &middot; IBM Cloudant Sync

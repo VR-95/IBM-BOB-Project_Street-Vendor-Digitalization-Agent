@@ -11,7 +11,7 @@ export function formatStarterKitText(record: SavedStarterKitRecord): string {
 
   const lines: string[] = [
     divider,
-    'STREET VENDOR DIGITALIZATION AGENT — DIGITAL STARTER KIT',
+    'VYAPAR SAATHI AI — DIGITAL STARTER KIT',
     'Powered by IBM Granite & Cloudant',
     divider,
     `Shop Name:      ${kit.business_profile.suggested_shop_name}`,

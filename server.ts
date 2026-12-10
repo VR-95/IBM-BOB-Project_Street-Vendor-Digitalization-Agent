@@ -171,7 +171,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Street Vendor Digitalization Agent running on http://localhost:${PORT}`);
+    console.log(`Vyapar Saathi AI running on http://localhost:${PORT}`);
   });
 }
 

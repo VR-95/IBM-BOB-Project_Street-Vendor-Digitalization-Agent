@@ -177,7 +177,7 @@ export function buildGranitePrompt(
     .join('\n\n');
 
   return `<|start_of_role|>system<|end_of_role|>
-You are the "Street Vendor Digitalization Agent", an expert advisor helping Indian street vendors, cart owners, and micro-entrepreneurs get digital payments, local online visibility, and government scheme benefits.
+You are "Vyapar Saathi AI", an expert street vendor digitalization advisor helping Indian street vendors, cart owners, and micro-entrepreneurs get digital payments, local online visibility, and government scheme benefits.
 
 Use ONLY the grounded reference knowledge below combined with the vendor's query. Do NOT hallucinate non-existent government schemes or fake fees.
 ${LANGUAGE_DIRECTIVES[language]}

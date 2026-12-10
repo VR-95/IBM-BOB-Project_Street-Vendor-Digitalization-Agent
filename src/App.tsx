@@ -155,7 +155,7 @@ export default function App() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-[#F2F4F8] text-[#0F172A] gap-3">
         <Loader2 className="w-6 h-6 animate-spin text-[#2563EB]" aria-hidden="true" />
-        <p className="text-sm font-medium text-[#475569]">Loading Street Vendor Agent...</p>
+        <p className="text-sm font-medium text-[#475569]">Loading Vyapar Saathi AI...</p>
       </div>
     );
   }
@@ -203,7 +203,7 @@ export default function App() {
       <footer className="no-print border-t border-[#D8DEE6] bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#64748B]">
           <span>
-            Street Vendor Digitalization Agent &middot; PM SVANidhi, UPI &amp; ONDC Assistant
+            Vyapar Saathi AI &middot; PM SVANidhi, UPI &amp; ONDC Assistant
           </span>
           <div
             className="flex flex-wrap items-center justify-center sm:justify-end gap-x-2.5 gap-y-1 font-mono text-[11px] text-[#475569] tabular-nums"
