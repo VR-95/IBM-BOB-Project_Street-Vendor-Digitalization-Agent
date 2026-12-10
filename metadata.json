@@ -1,0 +1,6 @@
+{
+  "name": "Street Vendor Digitalization Agent",
+  "description": "AI-powered digital onboarding and starter kit assistant for Indian street vendors, powered by IBM watsonx.ai Granite, RAG knowledge grounding, and IBM Cloudant.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

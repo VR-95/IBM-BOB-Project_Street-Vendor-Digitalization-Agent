@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: street-vendor-digitalization-agent
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npx tsx server.ts
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: WATSONX_APIKEY
+        sync: false
+      - key: WATSONX_PROJECT_ID
+        sync: false
+      - key: WATSONX_URL
+        sync: false
+      - key: WATSONX_MODEL_ID
+        value: ibm/granite-4-h-small
+      - key: CLOUDANT_APIKEY
+        sync: false
+      - key: CLOUDANT_URL
+        sync: false
